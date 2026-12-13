@@ -1,0 +1,11 @@
+{
+  "layers": {
+    "tests":    ["tests/**", "**/*.spec.ts", "src/test/java/**/tests/**"],
+    "business": ["src/pages/**", "src/flows/**", "src/steps/**", "src/keywords/**"],
+    "core":     ["src/core/**", "src/framework/**"]
+  },
+  "composition_root": ["conftest.py", "**/conftest.py", "fixtures.ts", "**/hooks/**"],
+  "ignore": ["**/generated/**", "app/**"],
+  "domain_terms": ["room", "reservation", "discount", "invoice"],
+  "allow": { "tests->core": ["config", "log"] }
+}
