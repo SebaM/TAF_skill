@@ -37,6 +37,8 @@ Ask in batches of 3–5, most decisive first. Skip anything you can read from th
 - Performance or security testing in scope of the same TAF?
 - Budget/licensing limits, open-source only?
 - Timeline for first useful results?
+- Is a pilot planned, or was one done? What did it have to prove? (pilot plan, A11)
+- Infrastructure limits: firewalls or proxies, real devices, agents that update themselves? (deployment risks, A11)
 
 ## What each answer changes — quick map
 
@@ -50,3 +52,13 @@ Ask in batches of 3–5, most decisive first. Skip anything you can read from th
 | UI changes often | Page objects + stable locators + flow model; push setup/checks to API. |
 | No testability hooks | Report as a SUT design-for-testability finding; propose `data-testid`, test APIs. |
 | No CI | Start with one smoke job as a quality gate before scaling the suite. |
+| Long-lived TAS, no pilot planned | Propose a short pilot with success criteria before scaling the suite (D11). |
+
+## Assumptions and open questions
+
+Never stall on a missing answer. Record it and continue.
+
+- **A-n**: the assumption and its impact. Example: `A-1: tests run on GitHub Actions (workflow file found). Impact: the CI job in the skeleton targets GitHub Actions.`
+- **Q-n**: only when the answer could change a layer boundary, the scripting approach, a tool-dependent decision or pipeline placement. Example: `Q-1 (confirms A-3): Will business analysts write scenarios? Blocking: yes, it decides between BDD and structured scripting.`
+
+Put blocking Q-n first in the next batch. If nobody answers, deliver on the assumptions and list the open questions at the end of the output.

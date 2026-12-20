@@ -1,6 +1,6 @@
 # Design blueprint
 
-Use after the interview. Produce: (1) TAA decision record, (2) skeleton, (3) TAF Definition of Done.
+Use after the interview. Produce: (1) TAA decision record, (2) skeleton, (3) pilot plan and deployment risks, (4) TAF Definition of Done.
 Adapt names to the domain language of the SUT. Keep the skeleton minimal but runnable.
 
 ## 1. TAA decision record (template)
@@ -19,6 +19,8 @@ Adapt names to the domain language of the SUT. Keep the skeleton minimal but run
 | D8 | CI integration | GitHub Actions | nightly only / gated | smoke gate on PR, regression nightly | |
 | D9 | Test data | shared DB | fixtures / API builders | API builders + cleanup | |
 | D10 | Config & secrets | 3 envs | files / env vars | env vars + one config module | |
+| D11 | Pilot | new tool, approach still open | none / 1 prototype / 2 prototypes | 2 prototypes, 3 weeks, in CI from week 1 | decision with test manager against written criteria |
+| D12 | Log levels | CI + local debugging | tool default / agreed table | INFO in CI, DEBUG artifact on failure | levels as in pilot-and-deployment.md |
 ```
 
 ## 2. Skeletons
@@ -113,11 +115,34 @@ jobs:
         with: { name: reports, path: reports/ }
 ```
 
-## 5. TAF Definition of Done (hand to the team)
+## 5. Pilot plan and deployment risks
+Fill in with `pilot-and-deployment.md`.
+
+| Pilot element | Plan |
+|---|---|
+| Questions to answer | |
+| Options / prototypes compared | |
+| Time box and checkpoints | |
+| Pipeline integration | |
+| Success criteria (3–5, measurable) | |
+| Decision by (who, when) | |
+
+| Deployment risk | Applies? | Mitigation | Owner |
+|---|---|---|---|
+| Firewall openings / ports | | | |
+| Agent resources | | | |
+| Network reliability | | | |
+| Real devices | | | |
+| Packaging | | | |
+| Logging | | | |
+| Test structuring | | | |
+| Updating (agents, devices) | | | |
+
+## 6. TAF Definition of Done (hand to the team)
 - New test calls Business only; no locators/tool calls/sleeps in tests.
 - New Business operation goes through Core; named in domain language.
 - Core changes come with Core tests runnable without the SUT.
 - Every test asserts; runs independently and in parallel.
 - Data created and cleaned by the test; no fixed dates.
-- Logs carry test ID; failures attach screenshot/request log.
+- Logs carry test ID and use the agreed levels; failures attach screenshot/request log and keep DEBUG output.
 - Layer rules enforced by an automated check in CI.

@@ -1,6 +1,6 @@
 ---
 name: taf-architect
-description: Audit an existing test automation framework (TAF) or design a new one using a layered architecture (test scripts, business logic, core libraries) and the good practices of ISTQB CTAL-TAE v2.0. Starts with a short interview, checks the layers, which way dependencies point, where business logic lives, approaches, patterns, waits, data, logging, CI/CD and maintainability, then writes a scored report or a framework skeleton. Use it when someone asks to review, audit, assess, refactor, restructure or set up a test automation framework or suite (Selenium, Playwright, Cypress, pytest, JUnit, TestNG, Robot Framework, SpecFlow and similar), asks whether their tests are "well layered", or asks where page objects, steps, keywords or helpers belong. ISTQB does not need to be mentioned.
+description: Audit an existing test automation framework (TAF) or design a new one using a layered architecture (test scripts, business logic, core libraries) and the good practices of ISTQB CTAL-TAE v2.0. Starts with a short interview, checks the layers, which way dependencies point, where business logic lives, approaches, patterns, waits, data, logging, CI/CD, maintainability and deployment risks, then writes a scored report or a framework skeleton with a pilot plan. Use it when someone asks to review, audit, assess, refactor, restructure or set up a test automation framework or suite (Selenium, Playwright, Cypress, pytest, JUnit, TestNG, Robot Framework, SpecFlow and similar), asks whether their tests are "well layered", or asks where page objects, steps, keywords or helpers belong. ISTQB does not need to be mentioned.
 ---
 
 # TAF Architect: audit and design of test automation frameworks
@@ -11,6 +11,14 @@ This skill turns the architecture and good-practice content of ISTQB CTAL-TAE v2
 - **DESIGN**: a new framework is proposed and the result is an architecture decision record (TAA) plus a working skeleton (TAF).
 
 Talk to the user in their language. The reports and code comments follow the language of the repository unless the user asks otherwise.
+
+## When not to use
+
+- The question is whether to automate at all, what to automate first, or what the return on investment is. Audit area A1 only checks that an existing scope makes sense; it does not build the business case.
+- A single automated test fails and the user wants to know why. That is failure analysis of one run, not an audit of the framework. Look at A7 and A9 only if the failure points to a recurring pattern.
+- The task is to write or fix test code (new tests, a bug in a page object). This skill stops at the skeleton in DESIGN mode and at recommendations in AUDIT mode, and refactors only when asked.
+- The subject is the design of performance, load or security tests as such. The skill checks whether the TAF can host such tests, not how to design them.
+- The whole delivery pipeline is being designed (release strategy, environment provisioning, gates for non-test checks). A8 covers only where the automated tests run and whether they gate.
 
 ## Vocabulary (keep these terms apart)
 
@@ -31,7 +39,9 @@ If the user points at code or a repository, the mode is AUDIT. If they describe 
 
 ### 2. Interview first, but don't interrogate
 
-Ask the questions in `references/interview.md` in **small batches of 3–5**, with the most decisive questions first. Before asking anything, look at what is already available. If the repository can be read, answer what you can from it (language, runner, CI files, folder layout) and only *confirm* those answers with the user. Use AskUserQuestion when it is available and the answers can be listed. Stop asking once the answers would no longer change the recommendation. Write down every assumption you make for a question that went unanswered.
+Ask the questions in `references/interview.md` in **small batches of 3–5**, with the most decisive questions first. Before asking anything, look at what is already available. If the repository can be read, answer what you can from it (language, runner, CI files, folder layout) and only *confirm* those answers with the user. Use AskUserQuestion when it is available and the answers can be listed. Stop asking once the answers would no longer change the recommendation.
+
+Unanswered questions must not stop the work. Record every gap as an assumption **A-n** with its impact and keep going. Turn a gap into an open question **Q-n** only when the answer could change a layer boundary, the scripting approach, a tool-dependent decision or where a suite runs in the pipeline; mark each Q-n as blocking or not and name the A-n it would confirm. If nobody is there to answer, finish the work on the assumptions and list the open questions in the output. Format: `references/interview.md`.
 
 The interview has to settle at least these points:
 - the SUT and its interfaces (UI, API, mobile, desktop, embedded, messages)
@@ -60,10 +70,12 @@ The interview has to settle at least these points:
    - the scripting approach: structured, data-driven, keyword-driven, BDD, or a mix
    - the patterns: page object, flow model, facade and others
    - the interface to the SUT: preferably API or service level for setup and checks, UI only where the UI itself is under test
-   - logging, reporting, configuration and CI/CD integration
+   - logging (with agreed log levels, see `references/pilot-and-deployment.md`), reporting, configuration and CI/CD integration
 2. Write the **TAA decision record**: each decision with its context, the options considered, the choice and its consequences.
 3. Generate the **skeleton** from `references/design-blueprint.md` for the chosen stack: folder layout, one Core adapter, one business operation, one test, configuration, logging and a CI job. Keep it small enough to run, and run it when an environment is available.
-4. Add a **"Definition of Done for the TAF"** taken from the audit checklist, so that the team can audit itself later.
+4. Plan the **pilot** with `references/pilot-and-deployment.md`: what it must prove, which options or prototypes it compares, a time box with checkpoints, the skeleton running in the pipeline from the start, 3–5 measurable success criteria, and who decides at the end whether to continue, change course or stop. For a PoC, the PoC itself is the pilot; it still gets written success criteria.
+5. List the **deployment risks** of this TAS, each with a mitigation and an owner: firewall openings, resource use on agents, network reliability, real devices, and the technical risks of packaging, logging, test structuring and updating.
+6. Add a **"Definition of Done for the TAF"** taken from the audit checklist, so that the team can audit itself later.
 
 ## Non-negotiable layer rules (both modes)
 
@@ -82,13 +94,19 @@ Where a page-object assertion belongs is debated. The default here is that page 
 - Use paraphrase; never copy syllabus text verbatim. Cite learning objectives by number, e.g. "CTAL-TAE 3.1.3".
 - Scale the work to the context. A PoC with 10 tests doesn't need three layers and a keyword engine. Say so instead of over-engineering.
 - In AUDIT mode, never refactor the user's code without being asked. Offer it as the next step.
+- Close every report and every design with **Assumptions & open questions** (A-n, Q-n), or say that there are none.
 
 ## Files
 
-- `references/interview.md`: interview questions, the order to ask them in, and what each answer changes
-- `references/architecture.md`: gTAA, TAA/TAF/TAS, layers, dependency rules, how many layers, approaches, patterns
-- `references/audit-checklist.md`: 10 audit areas, checks, evidence, maturity scale and CTAL-TAE references
-- `references/design-blueprint.md`: skeletons for Python/pytest, TypeScript/Playwright and Java/JUnit, plus a template for the TAA decision record
-- `references/report-template.md`: structure of the audit report
-- `scripts/layer_check.py`: static scanner (Python, JS/TS, Java, C#); has no dependencies and needs Python 3.8+
-- `taf-layers.example.json`: example of an explicit layer mapping for repositories whose folder names are not recognised
+Read a reference when the step needs it, not all of them up front.
+
+| File | Read when |
+|---|---|
+| `references/interview.md` | Step 2: the questions, their order, what each answer changes, and the A-n / Q-n format |
+| `references/architecture.md` | Step 3a.1 to map the structure and step 3b.1 to choose layers, approach and patterns; also whenever it is unclear where something belongs |
+| `references/audit-checklist.md` | Steps 3a.3–3a.4: the 11 audit areas, maturity scale, verdict and severities |
+| `references/pilot-and-deployment.md` | Steps 3b.4–3b.5, audit area A11 and the log-level check in A7 |
+| `references/design-blueprint.md` | Steps 3b.2, 3b.3 and 3b.6: TAA decision record, skeletons for Python/pytest, TypeScript/Playwright and Java/JUnit, CI job, TAF Definition of Done |
+| `references/report-template.md` | Step 3a.5, when writing the audit report |
+| `scripts/layer_check.py` | Step 3a.2, when the code is on disk (static scanner for Python, JS/TS, Java, C#; no dependencies, Python 3.8+) |
+| `taf-layers.example.json` | Step 3a.2, when folder names don't reveal the layers and an explicit mapping is needed |

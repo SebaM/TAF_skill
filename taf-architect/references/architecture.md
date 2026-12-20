@@ -84,10 +84,22 @@ Test Scripts ──► Business Logic ──► Core Libraries ──► tool / 
 ## Design principles and patterns (CTAL-TAE 3.1.5)
 
 - **SOLID** applied to TAF code: single responsibility of page objects/clients, open–closed for new reporters/adapters, dependency inversion (Business depends on Core abstractions; Core injected).
-- **Page Object**: one class per page/component; exposes operations and state, hides locators.
-- **Flow Model**: multi-page business flows composed from page objects; tests call flows.
-- **Facade**: simple entry point over a group of objects/subsystems (e.g. one `Booking` facade over UI + API).
-- Others commonly useful *(practice)*: Builder for test data, Factory for drivers, Strategy for environment-specific behaviour, Decorator for logging/retry.
+| Pattern | What it does | Layer | Example |
+|---|---|---|---|
+| Page Object | One class per page or component; exposes operations and state, hides locators | Business | `LoginPage.sign_in(user)`, `LoginPage.error_text()` |
+| Flow Model | Multi-page business flow composed of page objects (a facade over facades); tests call flows | Business | `CheckoutFlow.buy(product, card)` |
+| Facade | One simple entry point over a group of objects or a subsystem | Core (technical) or Business (domain) | `UiDriver` over the tool (Core); `Booking` over UI + API (Business) |
+| Singleton | One shared instance of something expensive, e.g. the driver session | Core, created in the composition root | Prefer one instance per test or worker via fixtures over a global singleton, or parallel runs share state *(practice)* |
+| Builder *(practice)* | Readable test data with sensible defaults | Business (`data/`) | `a_booking().for_room("ODRA").build()` |
+| Factory *(practice)* | Creates drivers or clients per configuration | Core | `DriverFactory.create(config)` |
+| Strategy *(practice)* | Swaps behaviour per environment or platform | Core | different authentication per environment |
+| Decorator *(practice)* | Adds logging, retry or timing around operations | Core | `@logged` on client methods |
+
+Rules for patterns:
+- A pattern earns its place only if it reduces the number of places to edit when the SUT changes, or makes tests easier to read. If it does neither, remove it *(practice)*.
+- Locators live in page objects (or a Core locator map); tests never hold them.
+- When a flow exists for an action, tests use the flow, not the page objects behind it *(practice)*.
+- Every extra level of indirection costs debugging time; prefer a few clear layers over many thin ones.
 
 ## Maintainability practices (CTAL-TAE 4.3.1, 8.1.x)
 

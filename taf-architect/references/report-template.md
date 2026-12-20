@@ -10,7 +10,7 @@ Top 3 findings (one line each), top 3 strengths.
 
 ## 2. Context (from interview)
 SUT and interfaces · goal and lifetime · authors · stack · main pain point.
-Assumptions made: <list, or "none">.
+Assumptions made: see section 8.
 
 ## 3. Structure map
 | Path | Layer | Notes |
@@ -29,6 +29,7 @@ Dependency diagram (mermaid) showing actual vs. expected direction; mark violati
 | A2 Architecture & layers | | |
 | … | | |
 | A10 Continuous improvement | | |
+| A11 Pilot & deployment | | |
 
 ## 5. Findings (most severe first)
 ### F1 — <title>  ·  Severity: High  ·  Level: TAF  ·  Ref: CTAL-TAE 3.1.3
@@ -45,6 +46,10 @@ Dependency diagram (mermaid) showing actual vs. expected direction; mark violati
 
 ## 7. Scanner notes
 Scanner version/config, raw counts, false positives dropped (n) and why.
+
+## 8. Assumptions & open questions
+- **A-1**: <assumption>. Impact: <...>
+- **Q-1** (confirms A-1): <question>. Blocking: yes / no
 ```
 
 Keep the report proportional: a small repo gets a 1–2 page report. Don't pad with passed checks; list them compactly.

@@ -68,7 +68,7 @@ Adjust for context: a PoC is judged against PoC expectations — say so explicit
 - [ ] Data cleanup automatic.
 
 ## A7. Logging and reporting (4.2.x, 6.1.1, 6.1.3)
-- [ ] TAF logs with levels used appropriately; each log line linked to a test ID.
+- [ ] Log levels agreed (FATAL, ERROR, WARN, INFO, DEBUG, TRACE; see `pilot-and-deployment.md`) and used consistently; each log line linked to a test ID.
 - [ ] On failure: screenshot / request-response / SUT log excerpt captured automatically.
 - [ ] TAS logs and SUT logs can be correlated (timestamps, correlation IDs).
 - [ ] Machine-readable results (JUnit XML or equivalent) produced.
@@ -94,6 +94,19 @@ Adjust for context: a PoC is judged against PoC expectations — say so explicit
 - [ ] Regular review of testware; consolidation and refactoring after SUT changes.
 - [ ] Execution time fits its window (parallelism, prioritisation, test selection).
 - [ ] Improvement backlog exists and is prioritised.
+
+## A11. Pilot and deployment (4.1.1, 4.2.1)
+- [ ] A pilot (or the PoC) had written questions and measurable success criteria, and ended with a recorded decision.
+- [ ] More than one option or prototype was compared where the choice was open (tool, language, approach).
+- [ ] The TAS entered the pipeline early, not bolted on at the end.
+- [ ] Firewall openings, ports and routes the TAS needs are known and documented.
+- [ ] Agent and test machine resources fit the parallel load; capacity was measured, not guessed.
+- [ ] Network and device problems are distinguishable from test failures (health checks, clear log messages).
+- [ ] Real devices, if used, are checked before a run (power, battery, network, SUT reachable).
+- [ ] Testware is packaged and versioned; shared parts are published with their own version.
+- [ ] Harness, agent and device updates are controlled (pinned versions, planned upgrades), not automatic surprises.
+
+For a TAS that grew without a pilot, mark the pilot checks "not verifiable", judge the area on the deployment checks, and say so in the report.
 
 ---
 

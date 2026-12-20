@@ -37,7 +37,7 @@ import sys
 from dataclasses import dataclass, field, asdict
 from pathlib import Path, PurePosixPath
 
-VERSION = "0.9.0"
+VERSION = "0.9.1"
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "env", "__pycache__", "build", "dist", "target",
              "bin", "obj", ".idea", ".vscode", ".pytest_cache", ".mypy_cache", "coverage", ".tox",

@@ -5,8 +5,8 @@ An agent skill for **auditing and designing test automation frameworks (TAF)**. 
 What it does:
 
 1. **Interviews you first.** It asks short batches of questions about the SUT, the goal and lifetime of the automation, who writes the tests, the stack and the main pain point. It doesn't ask for anything it can read from the repository itself.
-2. **AUDIT mode.** It maps the code onto the layers *Test Scripts → Business Logic → Core Libraries* and runs a static scanner. It then checks 10 areas: context, architecture, approach, patterns, robustness, data, logging, CI/CD, verification and improvement. The result is a scored report in which every finding comes with evidence (`path:line`) and a CTAL-TAE reference.
-3. **DESIGN mode.** It writes an architecture decision record (TAA), generates a minimal runnable skeleton (Python/pytest, TypeScript/Playwright or Java/JUnit) and a "Definition of Done" for the framework.
+2. **AUDIT mode.** It maps the code onto the layers *Test Scripts → Business Logic → Core Libraries* and runs a static scanner. It then checks 11 areas: context, architecture, approach, patterns, robustness, data, logging, CI/CD, verification, improvement, and pilot and deployment. The result is a scored report in which every finding comes with evidence (`path:line`) and a CTAL-TAE reference.
+3. **DESIGN mode.** It writes an architecture decision record (TAA), generates a minimal runnable skeleton (Python/pytest, TypeScript/Playwright or Java/JUnit), a pilot plan with deployment risks and a "Definition of Done" for the framework.
 
 ## The core rules it checks
 
@@ -50,11 +50,13 @@ taf-architect/                     the skill (source, unpacked)
   SKILL.md                         workflow, layer rules, quality bar
   references/interview.md          questions, order, what each answer changes
   references/architecture.md       gTAA, TAA/TAF/TAS, layers, approaches, patterns
-  references/audit-checklist.md    10 areas, maturity scale 0–3, severities
+  references/audit-checklist.md    11 areas, maturity scale 0–3, severities
+  references/pilot-and-deployment.md  pilot plan, deployment risks, log levels
   references/design-blueprint.md   TAA record, skeletons, CI job, TAF DoD
   references/report-template.md    audit report structure
   scripts/layer_check.py           static scanner
   taf-layers.example.json          explicit layer mapping example
+CHANGELOG.md                       version history
 build.sh                           packages the skill into dist/taf-architect.skill
 taf-architect.skill                prebuilt package (latest build)
 .github/workflows/build.yml        CI: scanner smoke test + build artifact
